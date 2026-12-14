@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: data:; media-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>NekoYomi · 看视频，学日语</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1f2b43;--sub:#5a677b;--pitch:#ef643f;--teal:#086f6c;--rule:#dce3e4;--tint:#fef1e9}
+body{margin:0;background:linear-gradient(116deg,#fffdf9 27%,#f5f6f3 66%,#e9f4f3);color:var(--ink);font:16px/1.52 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh}
+body>header,main,footer{margin:auto;width:min(95%,1800px)}
+body>header{display:flex;align-items:center;gap:14px;padding:23px 0 21px;border-bottom:1px solid var(--rule)}
+.logo{display:inline-flex;align-items:center;gap:8px;font:800 27px/1 "Avenir Next",sans-serif;letter-spacing:-1.1px}
+.logo svg{width:43px;height:43px}.logo b{color:var(--pitch)}
+.tag{border-left:1px solid #c9d3d6;padding-left:18px;font-weight:600;color:var(--sub)}
+.grow{flex:1}
+a{text-decoration:none;color:var(--teal);font-weight:600;display:inline-flex;gap:6px;align-items:center}
+header>a{font-size:14px;padding:7px 12px;border:1px solid #cddfdd;border-radius:9px;background:#ffffff80}
+header>a:hover{background:white}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(305px,24vw,410px);gap:26px;align-items:start;margin-top:clamp(20px,3vh,48px)}
+article{min-width:0}
+video{display:block;aspect-ratio:16/9;width:100%;border-radius:16px;background:#1f2a42;box-shadow:0 15px 36px -18px #11213c52}
+aside{display:flex;flex-direction:column;border-radius:18px;border:1px solid var(--rule);background:white;box-shadow:0 9px 27px -18px #29375455;max-height:min(calc(100vh - 154px),calc(40vw + 106px));min-height:450px}
+.panehead{padding:17px 16px 13px;display:grid;gap:13px;border-bottom:1px solid #e6eaee}
+.tabs{display:flex;gap:2px;padding:3px;background:#f3f5f6;border-radius:11px}
+.tabs button{flex:1;padding:7px 0;border-radius:9px;color:var(--sub);font-weight:600;font-size:15px}
+.tabs button[aria-pressed=true]{box-shadow:0 2px 4px #1a273a20;color:var(--ink);background:white}
+input,button{font:inherit;background:none;color:inherit;border:0}
+button{cursor:pointer;padding:0}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #168e8b99}
+button:disabled{opacity:.45;cursor:default}
+.search{display:flex;align-items:center;gap:8px;color:#818ea0;padding:7px 11px;border:1px solid var(--rule);border-radius:10px}
+.search input{width:100%;padding:0;font-size:14px;color:var(--ink)}
+.search:focus-within{border-color:#429391}.search input:focus-visible{outline:0}
+#list{overflow:auto;padding:7px 10px 14px;min-height:0;overscroll-behavior:contain}
+.row{width:100%;display:flex;align-items:baseline;gap:12px;text-align:left;border-radius:10px;padding:12px 11px;font-size:15px;transition:background .2s ease}
+.row time{flex:none;font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums;letter-spacing:.2px}
+.row.ch{font-size:16px;padding:15px 12px;font-weight:560}.row.ch time{font-size:14px;font-weight:500}
+.row.active,.row:hover{background:var(--tint);color:#b64428}.row.active time{color:#b64428;font-weight:600}
+.row .index{margin-left:auto;color:#768496;font-size:12px;font-weight:400}
+.row:focus-visible{outline-offset:-3px}
+mark{background:#fff0b3;color:var(--ink);border-radius:3px}
+#now{display:flex;align-items:center;gap:12px;margin-top:24px}
+#current{color:var(--teal);font-size:14px;font-weight:650}
+h1{font-size:clamp(21px,1.6vw,32px);line-height:1.3;margin:5px 0}
+nav{display:flex;gap:9px;flex-shrink:0}
+nav button{display:flex;align-items:center;gap:6px;background:#ffffffb0;border-radius:10px;border:1px solid #d5dfe2;padding:8px 13px;font-weight:550;font-size:14px}
+nav button:hover:not(:disabled){background:white;border-color:#8abeb9}
+#live{display:flex;gap:12px;align-items:baseline;margin-top:12px;min-height:32px;color:var(--sub);font-size:16px;line-height:1.7}
+#live time{color:var(--teal);font-size:14px;font-variant-numeric:tabular-nums}
+footer{display:flex;gap:14px;padding:22px 0 24px;font-size:13px;color:var(--sub)}
+#empty{padding:20px 12px;display:block;color:var(--sub);font-size:14px}
+@media(max-width:960px){
+main{display:flex;flex-direction:column;gap:16px}article,aside{width:100%}aside{min-height:300px;max-height:480px}
+.tag{display:none}#now{margin-top:16px}.row{font-size:16px}footer{display:block}
+}
+@media(max-width:580px){
+body>header{gap:7px;padding:16px 0}.logo{font-size:19px;gap:5px}.logo svg{width:32px;height:32px}
+header>a{padding:6px 8px;font-size:12px}.logo b{letter-spacing:-.6px}
+nav button{font-size:13px;padding:7px 9px}#now{align-items:flex-start;flex-wrap:wrap}h1{font-size:19px}
+main{margin-top:14px}footer{font-size:12px}
+}
+</style>
+<header>
+<div class="logo"><!--NEKO--><span>Neko<b>Yomi</b></span></div>
+<span class="tag">看视频，学日语</span><span class="grow"></span>
+<a href="NekoYomi.mp4" download>下载视频</a>
+<a href="NekoYomi.zh-CN.srt" download>中文字幕</a>
+</header>
+<main>
+<article>
+<video id="movie" controls preload="metadata" playsinline src="NekoYomi.mp4" aria-label="NekoYomi 完整使用教程"></video>
+<div id="now"><div class="grow">
+<div id="current"></div><h1 id="heading">从一句台词开始</h1>
+</div>
+<nav aria-label="逐步观看"><button id="prev">‹ 上一步</button><button id="next">下一步 ›</button></nav>
+</div>
+<div id="live"><time id="spokenAt"></time><span id="spoken"></span></div>
+</article>
+<aside>
+<div class="panehead">
+<div class="tabs"><button id="chapters" aria-pressed="true">章节</button><button id="transcript" aria-pressed="false">逐句讲解</button></div>
+<label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" placeholder="搜功能或旁白，点击跳转" aria-label="搜索步骤和讲解" id="query"></label>
+</div><div id="list" aria-label="目录"></div>
+</aside>
+</main>
+<footer>微软晓晓配音 · 演示使用内置示例课、模拟字幕与问答。<span class="grow"></span>点击时间定位到对应讲解</footer>
+<script>
+const $=id=>document.getElementById(id)
+const data=/*DATA*/
+const player=$('movie'),list=$('list'),search=$('query')
+const {items,chapters}=data
+const index=chapters.map((title,ch)=>[items.find(s=>s.ch===ch).t,title])
+const cues=items.flatMap(s=>s.cues)
+const stamp=t=>[Math.floor(t/60),Math.floor(t%60)].map(n=>String(n).padStart(2,'0')).join(':')
+const lower=s=>s.toLocaleLowerCase()
+let mode='chapters',step=-1,rows=[],active=-1,spoken=-1
+function jump(t){
+ player.currentTime=t+.001
+ player.play().catch(()=>{})
+ sync(false)
+}
+function showList(){
+ list.replaceChildren()
+ const term=lower(search.value.trim())
+ for(const id of ['chapters','transcript'])$(id).setAttribute('aria-pressed',String(id===mode))
+ let entries=mode==='chapters'?index:cues
+ if(term)entries=items.flatMap(s=>{
+   const results=s.cues.filter(([t,line])=>lower(line).includes(term))
+   if(results.length)return results
+   if(lower(s.title+' '+s.tip+' '+chapters[s.ch]).includes(term))return [[s.t,s.title+' · '+s.tip]]
+   return []
+ })
+ rows=entries.map(([t,txt],n)=>{
+  const btn=document.createElement('button'),time=document.createElement('time'),span=document.createElement('span')
+  btn.className='row'+(mode==='chapters'&&!term?' ch':'')
+  btn.dataset.t=t
+  btn.addEventListener('click',()=>jump(t))
+  time.textContent=stamp(t)
+  const start=term?lower(txt).indexOf(term):-1
+  if(start<0)span.textContent=txt
+  else {
+   const mark=document.createElement('mark')
+   mark.textContent=txt.slice(start,start+term.length)
+   span.append(txt.slice(0,start),mark,txt.slice(start+term.length))
+  }
+  btn.append(time,span)
+  list.append(btn)
+  return btn
+ })
+ if(!rows.length){
+  const msg=document.createElement('span')
+  msg.id='empty';msg.textContent='没有匹配的讲解。试试「字幕」或「复习」。'
+  list.append(msg)
+ }
+ active=-1;list.scrollTop=0
+ sync(!term)
+}
+function sync(follow=true){
+ const now=player.currentTime+.005
+ const currentCue=Math.max(0,cues.findLastIndex(c=>c[0]<=now))
+ if(spoken!==currentCue){
+  spoken=currentCue
+  $('spokenAt').textContent=stamp(cues[spoken][0])
+  $('spoken').textContent=cues[spoken][1]
+ }
+ const i=Math.max(0,items.findLastIndex(s=>s.t<=now))
+ if(step!==i){
+  step=i
+  const s=items[step]
+  $('current').textContent=chapters[s.ch]+'　·　第 '+(i+1)+' / '+items.length+' 步'
+  $('heading').textContent=s.title
+  $('next').disabled=step===items.length-1
+  $('prev').disabled=step===0
+ }
+ if(search.value.trim())return
+ const idx=rows.findLastIndex(btn=>Number(btn.dataset.t)<=now)
+ if(idx===active)return
+ rows[active]?.classList.remove('active')
+ active=idx
+ const el=rows[idx]
+ if(!el)return
+ el.classList.add('active')
+ if(!follow)return
+ const r=el.getBoundingClientRect(),a=list.getBoundingClientRect()
+ if(r.top<a.top||r.bottom>a.bottom)list.scrollTop+=r.top-a.top-(a.height-r.height)/2
+}
+for(const id of ['chapters','transcript'])$(id).onclick=()=>{mode=id;search.value='';showList()}
+search.oninput=showList
+$('prev').onclick=()=>jump(items[Math.max(0,step-1)].t)
+$('next').onclick=()=>jump(items[Math.min(items.length-1,step+1)].t)
+player.ontimeupdate=()=>sync()
+player.onseeked=()=>sync()
+showList()
+</script>
+</html>

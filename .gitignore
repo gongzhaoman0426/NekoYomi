@@ -1,0 +1,18 @@
+node_modules
+.output
+.wxt
+dist
+*.log
+.DS_Store
+/public/dict/
+
+# Large local exports of the full tutorial. The README trailer lives in docs/media/.
+/tutorial/work/
+/tutorial/NekoYomi*.zip
+/tutorial/NekoYomi.mp4
+/tutorial/NekoYomi.html
+
+# Per-developer settings and local credentials
+.env
+.env.*
+!.env.example

@@ -1,0 +1,92 @@
+.account-connection span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.setting.model-settings {
+  gap: 10px;
+}
+.model-settings .row {
+  gap: 4px;
+}
+.model-settings .icon {
+  width: 28px;
+  height: 28px;
+}
+.model-settings .icon svg {
+  width: 15px;
+  height: 15px;
+}
+.model-settings label {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 7em minmax(0, 1fr);
+  gap: 8px;
+  width: 100%;
+  color: #495972;
+}
+.model-settings select {
+  min-width: 0;
+  height: 38px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding-inline: 9px;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+.model-settings select:focus-visible {
+  outline: 2px solid var(--accent);
+}
+.model-settings select:disabled {
+  cursor: default;
+  color: var(--muted);
+}
+.model-settings p,
+.model-settings .link {
+  font-size: 13px;
+}
+.compose-bottom .model-button {
+  min-width: 0;
+  margin-left: auto;
+  height: 31px;
+  gap: 4px;
+  padding-inline: 6px;
+  border-radius: 9px;
+  font-size: 12px;
+  color: #596980;
+}
+.compose-bottom .model-button:hover {
+  color: var(--hover);
+  background: var(--wash);
+}
+.model-button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.model-button b {
+  font-weight: 500;
+  color: var(--hover);
+}
+.model-button svg {
+  width: 14px;
+  height: 14px;
+}
+.compose .model-button + .send {
+  margin-left: 0;
+  flex-shrink: 0;
+}
+@media (max-width: 420px) {
+  .compose-bottom .model-button {
+    padding-inline: 2px;
+  }
+  .compose-bottom .compose-tool {
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 370px) {
+  .compose-bottom .compose-tool svg {
+    display: none;
+  }
+}

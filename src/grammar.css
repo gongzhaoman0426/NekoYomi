@@ -1,0 +1,67 @@
+.grammar-deck {
+  overflow-wrap: anywhere;
+}
+.grammar-search {
+  margin: 0 0 16px;
+}
+.grammar-flash .row {
+  font-size: 14px;
+}
+.grammar-prompt {
+  padding: 48px 0;
+  text-align: center;
+}
+.grammar-flash:has(.back) .grammar-prompt {
+  padding: 20px 0;
+}
+.grammar-prompt h2 {
+  font-size: clamp(24px, 4vw, 34px);
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+.grammar-prompt p[lang='ja'] {
+  font-size: 18px;
+}
+.grammar-prompt small {
+  display: block;
+  margin-top: 10px;
+}
+.grammar-answer h3 {
+  font-size: 17px;
+  line-height: 1.6;
+}
+.grammar-answer dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 8px 14px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.grammar-answer dt {
+  color: var(--muted);
+}
+.grammar-answer dd {
+  margin: 0;
+}
+.grammar-answer .example {
+  margin-bottom: 0;
+}
+.grammar-deck .details {
+  padding-bottom: 18px;
+}
+.grammar-deck .entry b {
+  flex-shrink: 0;
+  max-width: 60%;
+}
+@media (max-width: 650px) {
+  .grammar-flash:has(.back) .grammar-prompt {
+    padding: 12px 0;
+  }
+  .grammar-prompt h2 {
+    margin-bottom: 6px;
+  }
+  .grammar-prompt p[lang='ja'] {
+    font-size: 16px;
+  }
+}

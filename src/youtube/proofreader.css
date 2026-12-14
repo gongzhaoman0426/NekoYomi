@@ -1,0 +1,76 @@
+.proof-link {
+  flex: none;
+  gap: 4px;
+  font-size: 12px;
+  padding-block: 6px;
+}
+.proof-link svg,
+.proof-changes svg,
+.proof-total svg {
+  width: 15px;
+  height: 15px;
+}
+.lesson-title .proof-badge {
+  background: #eaf6ef;
+  border-color: #d8eade;
+  color: #306750;
+}
+.proof-total {
+  border-radius: 12px;
+  padding: 13px 15px;
+  background: var(--paper);
+  gap: 14px;
+}
+.proof-total svg,
+.proof-changes svg {
+  color: var(--muted);
+}
+.proof-changes p {
+  font-size: 13px;
+  margin: 4px 0 10px;
+}
+.proof-checks,
+.proof-review div {
+  max-height: min(34dvh, 320px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.proof-checks label {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  line-height: 1.7;
+  font-size: 13px;
+  cursor: pointer;
+  border-top: 1px solid var(--border);
+  padding: 10px 4px;
+}
+.proof-checks label:hover {
+  background: var(--paper);
+}
+.proof-checks label input {
+  margin: 5px 0;
+  flex: none;
+}
+.proof-checks b {
+  color: #306750;
+}
+.proof-checks .row {
+  flex-wrap: wrap;
+  margin-bottom: 3px;
+  font-size: 14px;
+}
+.proof-review summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+.proof-review div {
+  margin-top: 10px;
+}
+.proof-review small {
+  margin-right: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.proof-review p {
+  margin-bottom: 7px;
+}

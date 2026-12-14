@@ -1,0 +1,13 @@
+{
+  "name": "nekoyomi-tutorial",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@napi-rs/canvas": "0.1.100"
+  },
+  "scripts": {
+    "render": "node src/render.mjs",
+    "voice": "uv run --script src/voice.py",
+    "preview": "node src/render.mjs --preview"
+  }
+}

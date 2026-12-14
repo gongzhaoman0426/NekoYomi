@@ -1,0 +1,77 @@
+.whisper {
+  flex: none;
+  padding: 10px var(--chat-pad);
+  border-bottom: 1px solid var(--border);
+  background: #fbfcfe;
+  font-size: 13px;
+}
+.whisper-row,
+.whisper-title,
+.whisper-actions,
+.whisper-error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.whisper-row,
+.whisper-error {
+  justify-content: space-between;
+}
+.whisper-row {
+  flex-wrap: wrap;
+}
+.whisper-title {
+  min-width: 0;
+  flex: 1 1 98px;
+  font-weight: 550;
+  line-height: 1.5;
+}
+.whisper-title svg {
+  color: var(--accent);
+}
+.whisper button:not(dialog button) {
+  padding: 6px 9px;
+  gap: 4px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  font-weight: 550;
+  color: #48566a;
+  background: white;
+}
+.whisper button:not(dialog button) svg {
+  width: 14px;
+  height: 14px;
+}
+.whisper button:not(dialog button):hover {
+  background: var(--paper);
+}
+.whisper .whisper-main {
+  border-color: #f9e0d7;
+  background: var(--wash);
+  color: #ac3f24;
+}
+.whisper .whisper-main:hover {
+  background: #ffe4da;
+}
+.whisper small,
+.whisper-error {
+  display: flex;
+  line-height: 1.6;
+  margin-top: 5px;
+}
+.whisper-error {
+  color: #a1422b;
+  overflow-wrap: anywhere;
+}
+.whisper-error button {
+  border: none;
+  background: none;
+  padding: 4px;
+}
+.whisper-warning {
+  border-top: 1px solid #e9e9e9;
+  padding-top: 8px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: #854423;
+}

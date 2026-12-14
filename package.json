@@ -1,0 +1,47 @@
+{
+  "name": "neko-yomi",
+  "private": true,
+  "license": "MIT",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "whisper:install": "node scripts/install-whisper.mjs",
+    "test:whisper": "node tests/whisper-smoke.mjs",
+    "chatgpt:install": "node scripts/install-chatgpt-host.mjs",
+    "dev": "node scripts/dict.mjs && wxt",
+    "build": "node scripts/dict.mjs && wxt build",
+    "check": "node scripts/dict.mjs && wxt prepare && tsc --noEmit",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "zip": "node scripts/dict.mjs && wxt zip",
+    "postinstall": "node scripts/dict.mjs && wxt prepare",
+    "preview": "node scripts/preview.mjs",
+    "test:browser": "node tests/study-extension.mjs && node tests/review-extension.mjs && node tests/bili-extension.mjs && node tests/source-extension.mjs && node tests/chat-extension.mjs && node tests/youtube-extension.mjs && node tests/yt-transcript-browser.mjs",
+    "test:bili-live": "node tests/bili-live.mjs",
+    "test:host": "node tests/host-smoke.mjs",
+    "chatgpt:uninstall": "node scripts/uninstall-chatgpt-host.mjs"
+  },
+  "dependencies": {
+    "dexie": "^4.4.5",
+    "dexie-react-hooks": "^4.4.0",
+    "kuromoji": "0.1.2",
+    "lucide-react": "^1.89.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "ts-fsrs": "^5.2.3",
+    "wanakana": "5.3.1",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.0",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.8",
+    "@wxt-dev/module-react": "^1.2.2",
+    "fake-indexeddb": "^6.2.5",
+    "playwright-core": "^1.66.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.2",
+    "wxt": "^0.20.11"
+  }
+}
